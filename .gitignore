@@ -1,0 +1,43 @@
+# Unity: generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+*.apk
+*.aab
+*.unitypackage
+crashlytics-buildid.txt
+sysinfo.txt
+
+# Commercial song: stays on this computer only
+/Assets/Audio/Music/Depeche Mode - Ghosts Again (Official Video).mp3
+/Assets/Audio/Music/Depeche Mode - Ghosts Again (Official Video).mp3.meta
+
+# Loose files in the project root (not used by the game)
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp3
+/credits/

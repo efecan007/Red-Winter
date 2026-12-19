@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 9a5f7543a92ef4f9885c25a73d9c50f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3087733611982040185
+    second: HeroRifle_0
+  - first:
+      213: 6470991775494086357
+    second: HeroRifle_1
+  - first:
+      213: 827448117306844390
+    second: HeroRifle_2
+  - first:
+      213: 4432339008919089948
+    second: HeroRifle_3
+  - first:
+      213: 1023914831142831656
+    second: HeroRifle_4
+  - first:
+      213: 9118261164365002422
+    second: HeroRifle_5
+  - first:
+      213: 3307087118704301806
+    second: HeroRifle_6
+  - first:
+      213: -1821654718767887958
+    second: HeroRifle_7
+  - first:
+      213: -3452679178428963920
+    second: HeroRifle_8
+  - first:
+      213: 2998995704913293977
+    second: HeroRifle_9
+  - first:
+      213: 5917929804484162457
+    second: HeroRifle_10
+  - first:
+      213: 7553107588009393398
+    second: HeroRifle_11
+  - first:
+      213: -3074104592759425226
+    second: HeroRifle_12
+  - first:
+      213: -8559287523621632996
+    second: HeroRifle_13
+  - first:
+      213: 946426393572884520
+    second: HeroRifle_14
+  - first:
+      213: -4926038643494473141
+    second: HeroRifle_15
+  - first:
+      213: 8863663103563597072
+    second: HeroRifle_16
+  - first:
+      213: -6963262997546890980
+    second: HeroRifle_17
+  - first:
+      213: 2789507702146474484
+    second: HeroRifle_18
+  - first:
+      213: 1378149333774533597
+    second: HeroRifle_19
+  - first:
+      213: -2337410142799131853
+    second: HeroRifle_20
+  - first:
+      213: 8333511135775853823
+    second: HeroRifle_21
+  - first:
+      213: 7120018399185232575
+    second: HeroRifle_22
+  - first:
+      213: -5482631407514676477
+    second: HeroRifle_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 181
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hero_rifle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d310a7687f2a479ab244bc34b78158b
+      internalID: -1417333667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_1
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e253de2f2a8ff4198be8d3c0f1aae518
+      internalID: -1326607565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_2
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a90785b9a074e426d9c2dceb4547f0b0
+      internalID: -555779083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_3
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbf0903924ace4ba382e1a978bc6909d
+      internalID: 1512586836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_4
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d1728c3bc8346f2a895c3b98dd9569
+      internalID: 1694670940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_5
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e58ca3eede4242cdb70292d3050ffd6
+      internalID: -635280700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_6
+      rect:
+        serializedVersion: 2
+        x: 5400
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a748c3affbe245519c65264cf8b7e2c
+      internalID: 1597013548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_7
+      rect:
+        serializedVersion: 2
+        x: 6300
+        y: 1120
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14ee6ac37ca9640458a5047b3b6b1c74
+      internalID: 1433636200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38699b604ac344da9b1d8dbeed6c601
+      internalID: 1217100478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_9
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b3c5e26effd41598f2a8d288483c04
+      internalID: 155868510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_10
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b61b7f370ccb4c9494cc705c0f14379
+      internalID: -1980804075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_11
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cc0a5846bcef47569338db08700d29a
+      internalID: 2108745512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_12
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d015fc8171b34f6c90c45da250019bc
+      internalID: -1354772837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_13
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2ef26cbbe1af4a6db4f2fc1f4935453
+      internalID: -1957336431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_14
+      rect:
+        serializedVersion: 2
+        x: 5400
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83e9b3bb72aca47858da1b96afe30593
+      internalID: -1221914748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_15
+      rect:
+        serializedVersion: 2
+        x: 6300
+        y: 560
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bcd23b1c10134c268831d04a03d3140
+      internalID: 848505862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4487ebd90ae34bec9077ce73562051c
+      internalID: 1596539221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_17
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d19b41d374e04032915b0eb400a579b
+      internalID: 1722062896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_18
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d271047ccfad447da2a23e0e076906c
+      internalID: -931566717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_19
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d77658b8898e4d079f324e54354be10
+      internalID: -409847935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_20
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8087cb7ce89a941d7bc92fd187ddd9c0
+      internalID: 200793789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_21
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e682235b6f5d140b8a67d43653459162
+      internalID: 919175325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_22
+      rect:
+        serializedVersion: 2
+        x: 5400
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff0ca36bb43984f7f9850c9dda069d7d
+      internalID: -363074378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_rifle_23
+      rect:
+        serializedVersion: 2
+        x: 6300
+        y: 0
+        width: 900
+        height: 560
+      alignment: 9
+      pivot: {x: 0.2888889, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5a036b023b92480394b912b3b40696e
+      internalID: 674455585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0aabf5f7b5e24b37aa15109da55f418
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hero_rifle_0: -1417333667
+      hero_rifle_1: -1326607565
+      hero_rifle_10: -1980804075
+      hero_rifle_11: 2108745512
+      hero_rifle_12: -1354772837
+      hero_rifle_13: -1957336431
+      hero_rifle_14: -1221914748
+      hero_rifle_15: 848505862
+      hero_rifle_16: 1596539221
+      hero_rifle_17: 1722062896
+      hero_rifle_18: -931566717
+      hero_rifle_19: -409847935
+      hero_rifle_2: -555779083
+      hero_rifle_20: 200793789
+      hero_rifle_21: 919175325
+      hero_rifle_22: -363074378
+      hero_rifle_23: 674455585
+      hero_rifle_3: 1512586836
+      hero_rifle_4: 1694670940
+      hero_rifle_5: -635280700
+      hero_rifle_6: 1597013548
+      hero_rifle_7: 1433636200
+      hero_rifle_8: 1217100478
+      hero_rifle_9: 155868510
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

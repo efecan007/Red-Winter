@@ -1,0 +1,560 @@
+fileFormatVersion: 2
+guid: cb5f7f7ecf3114eeaa9bf757e0a39740
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1756323173380489246
+    second: HeroShield_0
+  - first:
+      213: -6786736263750647173
+    second: HeroShield_1
+  - first:
+      213: 5530429006996790266
+    second: HeroShield_2
+  - first:
+      213: 6829649239516129378
+    second: HeroShield_3
+  - first:
+      213: 992377041857672834
+    second: HeroShield_4
+  - first:
+      213: -905258134358079656
+    second: HeroShield_5
+  - first:
+      213: 2566602734421361916
+    second: HeroShield_6
+  - first:
+      213: 8625536723187261864
+    second: HeroShield_7
+  - first:
+      213: -8196172048085122777
+    second: HeroShield_8
+  - first:
+      213: -2646261205314386631
+    second: HeroShield_9
+  - first:
+      213: -4425639225329489405
+    second: HeroShield_10
+  - first:
+      213: -1571189171986877995
+    second: HeroShield_11
+  - first:
+      213: 6232101964325408224
+    second: HeroShield_12
+  - first:
+      213: -8970882019487172032
+    second: HeroShield_13
+  - first:
+      213: 7357393646752524791
+    second: HeroShield_14
+  - first:
+      213: 6875792865568499047
+    second: HeroShield_15
+  - first:
+      213: -3783154892703129490
+    second: HeroShield_16
+  - first:
+      213: -2163368793627310312
+    second: HeroShield_17
+  - first:
+      213: 6539105236135986318
+    second: HeroShield_18
+  - first:
+      213: -4600061162053627527
+    second: HeroShield_19
+  - first:
+      213: -2580309358136286723
+    second: HeroShield_20
+  - first:
+      213: 5417543272427191793
+    second: HeroShield_21
+  - first:
+      213: 4503420289541806979
+    second: HeroShield_22
+  - first:
+      213: -8508875638524304680
+    second: HeroShield_23
+  - first:
+      213: 2152143302957379436
+    second: HeroShield_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 181
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hero_shield_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb3368bf75e7457c981ae89d0a5cbb4
+      internalID: 280367123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e332bfb639944ea96ee4510ef08834
+      internalID: -2028751594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_2
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48df195bc0cc54fc8a7591a9dc379f85
+      internalID: -247748867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_3
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8adfd9abf993a4ad08dbb01ed934390a
+      internalID: 418187058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_4
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa974dfa2208c4a9cb87cd2a5e4f547b
+      internalID: -1867600936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_5
+      rect:
+        serializedVersion: 2
+        x: 2200
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04496ee07a0bc479e95a0df7b17d869c
+      internalID: 123909370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_6
+      rect:
+        serializedVersion: 2
+        x: 2640
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20fc4f8cc96af477a85131d78d742d92
+      internalID: 1256938668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_7
+      rect:
+        serializedVersion: 2
+        x: 3080
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73d3c0478d5114ea2b61e8a5532f0d02
+      internalID: 2125528372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_8
+      rect:
+        serializedVersion: 2
+        x: 3520
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f6999dac8214970a1fc3e7c204795e
+      internalID: -476581617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_9
+      rect:
+        serializedVersion: 2
+        x: 3960
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcbbaf4f5e9044ca894b56ccf45d0bca
+      internalID: 368166011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_10
+      rect:
+        serializedVersion: 2
+        x: 4400
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cade3e22269e84b7ca46491bbab0f7a7
+      internalID: 1106021193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_11
+      rect:
+        serializedVersion: 2
+        x: 4840
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aed1b37e8b51548a78ba56c9be09cfa3
+      internalID: 679103098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_12
+      rect:
+        serializedVersion: 2
+        x: 5280
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0e3abd2270bf4816a017ccb35583a64
+      internalID: 1096830157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_13
+      rect:
+        serializedVersion: 2
+        x: 5720
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 796de135965a04620aa6a69b8734fb7f
+      internalID: -99547190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_14
+      rect:
+        serializedVersion: 2
+        x: 6160
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 110c40dde0d3448fb8bc073e199c8d53
+      internalID: -1592408931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_shield_15
+      rect:
+        serializedVersion: 2
+        x: 6600
+        y: 0
+        width: 440
+        height: 560
+      alignment: 9
+      pivot: {x: 0.5, y: 0.007142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a22c6cb5ee95541b3a7c5d1d4636d252
+      internalID: 77220631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 758611d199f8245a5b476898d5e6f0fd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hero_shield_0: 280367123
+      hero_shield_1: -2028751594
+      hero_shield_10: 1106021193
+      hero_shield_11: 679103098
+      hero_shield_12: 1096830157
+      hero_shield_13: -99547190
+      hero_shield_14: -1592408931
+      hero_shield_15: 77220631
+      hero_shield_2: -247748867
+      hero_shield_3: 418187058
+      hero_shield_4: -1867600936
+      hero_shield_5: 123909370
+      hero_shield_6: 1256938668
+      hero_shield_7: 2125528372
+      hero_shield_8: -476581617
+      hero_shield_9: 368166011
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
