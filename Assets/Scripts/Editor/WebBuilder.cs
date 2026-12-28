@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace DarkFantasy.EditorTools
 {
@@ -12,11 +13,15 @@ namespace DarkFantasy.EditorTools
     /// Builds/Web. Needs the "Web Build Support" module. Phones have little memory, so for the web
     /// only, pictures are packed as ASTC and music stays compressed; the settings of the other
     /// platforms, and the project's own player settings, are left as they were.
+    /// The web version may be put on the internet, so the commercial song never goes into it:
+    /// the dance room plays one of the game's own songs there.
     /// </summary>
     public static class WebBuilder
     {
         public const string OutputFolder = "Builds/Web";
         private const string Platform = "WebGL";
+        public const string CommercialSong = "Ghosts Again";
+        public const string SongInstead = "Assets/Audio/Music/Iron_Under_Rain.mp3";
         // Paintings (over this many pixels) are packed a little tighter than the sprites.
         private const int PaintingPixels = 2000000;
 
@@ -37,6 +42,7 @@ namespace DarkFantasy.EditorTools
             string template = PlayerSettings.WebGL.template;
             WebGLCompressionFormat compression = PlayerSettings.WebGL.compressionFormat;
             WebGLPowerPreference power = PlayerSettings.WebGL.powerPreference;
+            bool hashes = PlayerSettings.WebGL.nameFilesAsHashes;
             WebGLTextureSubtarget textures = EditorUserBuildSettings.webGLBuildSubtarget;
             bool ok = false;
             try
@@ -45,6 +51,8 @@ namespace DarkFantasy.EditorTools
                 PlayerSettings.WebGL.template = "PROJECT:KizilKis";
                 PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
                 PlayerSettings.WebGL.powerPreference = WebGLPowerPreference.HighPerformance;
+                // The page keeps the files on the phone by name; a new build brings new names.
+                PlayerSettings.WebGL.nameFilesAsHashes = true;
                 EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.ASTC;
 
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -58,6 +66,12 @@ namespace DarkFantasy.EditorTools
                     options = BuildOptions.None,
                 });
                 ok = report.summary.result == BuildResult.Succeeded;
+                if (ok && report.packedAssets.SelectMany(p => p.contents).Any(c => c.sourceAssetPath.Contains(CommercialSong)))
+                {
+                    Debug.LogError("[Web] The commercial song got into the build. Do not publish it.");
+                    ok = false;
+                }
+
                 Debug.Log($"[Web] {report.summary.result}: {report.summary.totalSize / 1000000} MB, "
                           + $"{report.summary.totalTime.TotalMinutes:F1} min, {report.summary.totalErrors} errors -> {Path.GetFullPath(OutputFolder)}");
             }
@@ -67,6 +81,7 @@ namespace DarkFantasy.EditorTools
                 PlayerSettings.WebGL.template = template;
                 PlayerSettings.WebGL.compressionFormat = compression;
                 PlayerSettings.WebGL.powerPreference = power;
+                PlayerSettings.WebGL.nameFilesAsHashes = hashes;
                 EditorUserBuildSettings.webGLBuildSubtarget = textures;
             }
 
@@ -113,6 +128,27 @@ namespace DarkFantasy.EditorTools
                 settings.quality = 0.6f;
                 importer.SetOverrideSampleSettings(Platform, settings);
                 importer.SaveAndReimport();
+            }
+        }
+    }
+
+    /// <summary>Swaps the commercial song in the web build's copy of the scene (the scene file stays as it is).</summary>
+    public class WebSongSwap : IProcessSceneWithReport
+    {
+        public int callbackOrder => 0;
+
+        public void OnProcessScene(Scene scene, BuildReport report)
+        {
+            if (report == null || report.summary.platform != BuildTarget.WebGL) return;
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (Environment.DanceRoom room in root.GetComponentsInChildren<Environment.DanceRoom>(true))
+                {
+                    var serialized = new SerializedObject(room);
+                    serialized.FindProperty("music").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(WebBuilder.SongInstead);
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                    Debug.Log("[Web] Dance room song swapped in " + scene.name);
+                }
             }
         }
     }

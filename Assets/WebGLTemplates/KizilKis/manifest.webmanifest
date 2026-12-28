@@ -1,7 +1,7 @@
 {
   "name": "KIZIL KIŞ",
   "short_name": "KIZIL KIŞ",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#000000",

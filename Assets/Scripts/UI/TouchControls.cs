@@ -17,7 +17,7 @@ namespace DarkFantasy.UI
     /// on a computer nothing changes. The buttons press the keys of a virtual keyboard, so every script
     /// that reads the keyboard (play, doors, talks, comics) works with them as it is.
     /// Left: a stick that comes to the thumb (pushed all the way he runs; up/down on ladders, down +
-    /// jump drops through a platform). Right: sword, jump, roll, shield (held) and, once he has it,
+    /// jump drops through a platform). Right: jump, sword, roll, shield (held) and, once he has it,
     /// the rifle (held). E shows up only where there is something to use. A tap goes on in comics,
     /// talks, the pause and the game over screen.
     /// </summary>
@@ -442,8 +442,8 @@ namespace DarkFantasy.UI
             _knob.anchorMin = _knob.anchorMax = Vector2.one * 0.5f;
 
             var bottomRight = new Vector2(1f, 0f);
-            Add("Attack", Key.J, bottomRight, new Vector2(-42f, 42f), 56f);
-            Add("Jump", Key.Space, bottomRight, new Vector2(-99f, 32f), 46f);
+            Add("Jump", Key.Space, bottomRight, new Vector2(-42f, 42f), 56f);
+            Add("Attack", Key.J, bottomRight, new Vector2(-99f, 32f), 46f);
             Add("Roll", Key.L, bottomRight, new Vector2(-91f, 84f), 40f);
             Add("Shield", Key.K, bottomRight, new Vector2(-38f, 99f), 42f);
             _rifle = Add("Rifle", Key.U, bottomRight, new Vector2(-38f, 147f), 42f);

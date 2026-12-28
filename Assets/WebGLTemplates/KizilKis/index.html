@@ -24,6 +24,7 @@
   #loading img { width: 112px; height: 112px; border-radius: 22px; }
   #track { width: min(320px, 70vw); height: 10px; border: 2px solid #d6a04a; border-radius: 6px; padding: 2px; }
   #bar { height: 100%; width: 0; background: #c42c24; border-radius: 3px; }
+  #step { font-size: 16px; font-variant-numeric: tabular-nums; }
   #tip { font-size: 14px; opacity: .75; max-width: 420px; line-height: 1.4; }
   #turn { display: none; font-size: 20px; font-weight: 600; z-index: 5; }
   #turn span { font-size: 48px; }
@@ -35,10 +36,10 @@
 <div id="loading">
   <img src="icon-180.png" alt="">
   <div id="track"><div id="bar"></div></div>
-  <div id="tip">Yükleniyor...</div>
+  <div id="step">Yükleniyor...</div>
+  <div id="tip"></div>
 </div>
 <div id="turn"><span>&#8635;</span>Telefonu yan çevir</div>
-<script src="Build/{{{ LOADER_FILENAME }}}"></script>
 <script>
   var tip = document.getElementById("tip");
   var phone = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -52,27 +53,121 @@
   });
   document.addEventListener("touchmove", function (ev) { ev.preventDefault(); }, { passive: false });
 
-  createUnityInstance(document.getElementById("unity-canvas"), {
-    dataUrl: "Build/{{{ DATA_FILENAME }}}",
-    frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
-#if USE_WASM
-    codeUrl: "Build/{{{ CODE_FILENAME }}}",
-#endif
-    streamingAssetsUrl: "StreamingAssets",
-    companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
-    productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
-    productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
-    // Progress is kept in the browser as soon as it is saved.
-    autoSyncPersistentDataPath: true,
-    // Sharp enough on a phone, without drawing every one of its pixels.
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
-  }, function (progress) {
-    document.getElementById("bar").style.width = Math.round(progress * 100) + "%";
-  }).then(function (instance) {
-    window.game = instance;
+  // The game's files. Each build has its own names, so a kept file never gets old.
+  var FILES = {
+    loader: ["Build/{{{ LOADER_FILENAME }}}", "application/javascript"],
+    framework: ["Build/{{{ FRAMEWORK_FILENAME }}}", "application/javascript"],
+    code: ["Build/{{{ CODE_FILENAME }}}", "application/wasm"],
+    data: ["Build/{{{ DATA_FILENAME }}}", "application/octet-stream"]
+  };
+  var KEEP = "kizilkis-files";
+  var bar = document.getElementById("bar"), step = document.getElementById("step");
+  var got = {}, size = {};
+
+  function showDownload() {
+    var done = 0, all = 0;
+    for (var k in size) { all += size[k]; done += Math.min(got[k] || 0, size[k]); }
+    if (!all) return;
+    var part = done / all;
+    bar.style.width = Math.round(part * 100) + "%";
+    step.textContent = "İndiriliyor: %" + Math.floor(part * 100) + "  (" + Math.round(done / 1e6) + " / " + Math.round(all / 1e6) + " MB)";
+  }
+
+  // One file: from the phone if it was kept there, else from the internet (and then kept).
+  async function bring(key, box) {
+    var url = FILES[key][0];
+    var kept = box && await box.match(url);
+    if (kept) return kept.blob();
+
+    var answer = await fetch(url, box ? { cache: "no-store" } : {});
+    if (!answer.ok) throw new Error(url + " (" + answer.status + ")");
+    size[key] = parseInt(answer.headers.get("Content-Length")) || 0;
+    var reader = answer.body.getReader(), parts = [];
+    got[key] = 0;
+    for (;;) {
+      var next = await reader.read();
+      if (next.done) break;
+      parts.push(next.value);
+      got[key] += next.value.length;
+      showDownload();
+    }
+    if (got[key] < size[key]) throw new Error("indirme yarıda kaldı");
+    var blob = new Blob(parts, { type: FILES[key][1] });
+    // Keeping it is a bonus: with no room left the game still starts.
+    if (box) await box.put(url, new Response(blob)).catch(function () {});
+    return blob;
+  }
+
+  // Some servers unpack .gz files on the way, others (GitHub Pages) send them as they are.
+  async function unpack(key, blob) {
+    var type = FILES[key][1];
+    var head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    if (head[0] === 0x1f && head[1] === 0x8b) {
+      if (!window.DecompressionStream) throw new Error("iOS'u güncelle (en az 16.4 gerekli)");
+      var plain = blob.stream().pipeThrough(new DecompressionStream("gzip"));
+      blob = await new Response(plain, { headers: { "Content-Type": type } }).blob();
+    }
+    return URL.createObjectURL(blob.type === type ? blob : new Blob([blob], { type: type }));
+  }
+
+  function run(url) {
+    return new Promise(function (done, fail) {
+      var script = document.createElement("script");
+      script.src = url; script.onload = done; script.onerror = fail;
+      document.body.appendChild(script);
+    });
+  }
+
+  async function start() {
+    var keys = Object.keys(FILES), box = null, urls = {};
+    try { if (window.caches) box = await caches.open(KEEP); } catch (e) { }
+
+    var blobs = await Promise.all(keys.map(function (k) { return bring(k, box); }));
+    step.textContent = "Hazırlanıyor...";
+    try {
+      for (var i = 0; i < keys.length; i++) { urls[keys[i]] = await unpack(keys[i], blobs[i]); blobs[i] = null; }
+    } catch (e) {
+      // A broken file must not be kept: the next try downloads it again.
+      if (box) await caches.delete(KEEP);
+      throw e;
+    }
+    if (box) {
+      // The files of older builds go once the new ones are here.
+      var wanted = keys.map(function (k) { return new URL(FILES[k][0], location.href).href; });
+      (await box.keys()).forEach(function (r) { if (wanted.indexOf(r.url) < 0) box.delete(r); });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    }
+
+    await run(urls.loader);
+    window.game = await createUnityInstance(document.getElementById("unity-canvas"), {
+      dataUrl: urls.data,
+      frameworkUrl: urls.framework,
+      codeUrl: urls.code,
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      // This page keeps the files itself; Unity's own copy would only take up room.
+      cacheControl: function () { return "no-store"; },
+      // Progress is kept in the browser as soon as it is saved.
+      autoSyncPersistentDataPath: true,
+      // Sharp enough on a phone, without drawing every one of its pixels.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, function (progress) {
+      bar.style.width = Math.round(progress * 100) + "%";
+      step.textContent = "Açılıyor: %" + Math.round(progress * 100);
+    });
     document.getElementById("loading").style.display = "none";
-  }).catch(function (message) {
-    tip.textContent = "Oyun açılamadı: " + message;
+    for (var k in urls) URL.revokeObjectURL(urls[k]);
+  }
+
+  // Lets the page itself open without internet (needs https).
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+
+  start().catch(function (error) {
+    step.textContent = "Oyun açılamadı. Tekrar denemek için ekrana dokun.";
+    tip.textContent = navigator.onLine === false ? "İlk indirme için internet gerekiyor." : String(error && error.message || error);
+    document.getElementById("loading").addEventListener("click", function () { location.reload(); });
   });
 </script>
 </body>
