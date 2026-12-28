@@ -261,7 +261,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1.35, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.92, y: 0.92, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 822588191774640532}
@@ -827,7 +827,8 @@ MonoBehaviour:
   holdFrame: 7
   putAwaySequence: 0a0000000b0000000d0000000f000000
   poseFps: 20
-  drawSpeed: 1.8
+  drawSpeed: 2.5
+  putAwaySpeed: 1.8
   blocksFromDrawStep: 2
   walkFrames:
   - {fileID: 1648382911, guid: 0bb5b807536994c4f90ddc6bc2b2842e, type: 3}

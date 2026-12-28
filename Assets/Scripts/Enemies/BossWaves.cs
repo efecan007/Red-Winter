@@ -1,6 +1,7 @@
-using System;
 using System.Collections.Generic;
+using System;
 using DarkFantasy.Combat;
+using DarkFantasy.Core;
 using DarkFantasy.Environment;
 using DarkFantasy.Managers;
 using DarkFantasy.Player;
@@ -47,6 +48,7 @@ namespace DarkFantasy.Enemies
         private readonly List<Health> _alive = new List<Health>();
         private Wave _wave;
         private int _waveIndex = -1;
+        private int _soldiers, _robots;
         private int _soldiersSpawned, _robotsSpawned, _lastSpawn = -1;
         private float _nextSoldierAt, _nextRobotAt;
         private Transform _player;
@@ -55,7 +57,7 @@ namespace DarkFantasy.Enemies
         public bool Busy => _wave != null;
         public int AliveCount { get { Prune(); return _alive.Count; } }
         /// <summary>Enemies of the wave under way that have still to come in.</summary>
-        public int NotYetOut => _wave == null ? 0 : _wave.soldiers - _soldiersSpawned + _wave.robots - _robotsSpawned;
+        public int NotYetOut => _wave == null ? 0 : _soldiers - _soldiersSpawned + _robots - _robotsSpawned;
         public int WaveCount => waves.Length;
 
         private void Start()
@@ -70,6 +72,8 @@ namespace DarkFantasy.Enemies
             if (index < 0 || index >= waves.Length) return;
             _waveIndex = index;
             _wave = waves[index];
+            _soldiers = Difficulty.Soldiers(_wave.soldiers);
+            _robots = Difficulty.Robots(_wave.robots);
             _soldiersSpawned = 0;
             _robotsSpawned = 0;
             _nextSoldierAt = Time.time + 0.8f;
@@ -84,19 +88,19 @@ namespace DarkFantasy.Enemies
             int soldiersAlive = 0;
             foreach (Health h in _alive) if (h.GetComponent<EnemyController>() != null) soldiersAlive++;
 
-            if (_soldiersSpawned < _wave.soldiers && soldiersAlive < _wave.maxSoldiersAlive && Time.time >= _nextSoldierAt)
+            if (_soldiersSpawned < _soldiers && soldiersAlive < _wave.maxSoldiersAlive + Difficulty.MoreAtOnce && Time.time >= _nextSoldierAt)
             {
                 SpawnSoldier();
-                _nextSoldierAt = Time.time + _wave.spawnInterval;
+                _nextSoldierAt = Time.time + _wave.spawnInterval * Difficulty.SpawnWait;
             }
 
-            if (_robotsSpawned < _wave.robots && Time.time >= _nextRobotAt)
+            if (_robotsSpawned < _robots && Time.time >= _nextRobotAt)
             {
                 SpawnRobot();
                 _nextRobotAt = Time.time + robotInterval;
             }
 
-            bool allOut = _soldiersSpawned >= _wave.soldiers && _robotsSpawned >= _wave.robots;
+            bool allOut = _soldiersSpawned >= _soldiers && _robotsSpawned >= _robots;
             if (allOut && _alive.Count == 0)
             {
                 int cleared = _waveIndex;

@@ -223,7 +223,8 @@ namespace DarkFantasy.Player
         public Vector2 MuzzlePosition(int facing)
         {
             Vector3 feet = visual != null ? visual.position : transform.position;
-            return new Vector2(feet.x + muzzle.x * facing, feet.y + muzzle.y);
+            float size = visual != null ? Mathf.Abs(visual.lossyScale.y) : 1f;
+            return new Vector2(feet.x + muzzle.x * size * facing, feet.y + muzzle.y * size);
         }
 
         private Sprite PickFrame()

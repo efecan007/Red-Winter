@@ -55,7 +55,7 @@ namespace DarkFantasy.Combat
             }
 
             _invulnerableUntil = Time.time + invulnerabilityAfterHit;
-            info.Amount *= Mathf.Max(0f, DamageMultiplier);
+            info.Amount *= Mathf.Max(0f, DamageMultiplier) * DifficultyScale();
             _current = Mathf.Max(Mathf.Max(0f, Floor), _current - info.Amount);
 
             OnDamaged.Invoke(info);
@@ -65,6 +65,13 @@ namespace DarkFantasy.Combat
             {
                 OnDied.Invoke();
             }
+        }
+
+        private float DifficultyScale()
+        {
+            int side = 1 << gameObject.layer;
+            if ((side & GameLayers.Player) != 0) return Difficulty.HeroDamageTaken;
+            return side == 1 << LayerMask.NameToLayer(GameLayers.EnemyName) ? Difficulty.EnemyDamageTaken : 1f;
         }
 
         public void Heal(float amount)

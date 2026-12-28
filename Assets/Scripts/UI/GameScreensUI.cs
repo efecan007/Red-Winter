@@ -51,6 +51,7 @@ namespace DarkFantasy.UI
         private const float VolumeStep = 0.1f;
 
         private float _gameOverShownAt;
+        private DifficultyButton _settingsDifficulty, _pauseDifficulty;
 
         public bool SettingsOpen => settingsPanel != null && settingsPanel.activeSelf;
         public bool LevelSelectOpen => levelSelect != null && levelSelect.gameObject.activeSelf;
@@ -68,10 +69,69 @@ namespace DarkFantasy.UI
             if (volumeDownButton != null) volumeDownButton.onClick.AddListener(() => ChangeVolume(-VolumeStep));
             if (volumeUpButton != null) volumeUpButton.onClick.AddListener(() => ChangeVolume(VolumeStep));
             RefreshVolumeLabel();
+            AddDifficulty();
 #if UNITY_WEBGL && !UNITY_EDITOR
             // A web page cannot close itself.
             if (quitButton != null) quitButton.gameObject.SetActive(false);
 #endif
+        }
+
+        /// <summary>
+        /// The difficulty choice, on the settings and on the pause screen (made here, so every level
+        /// has it without a change to its scene). On the settings screen it goes under the volume.
+        /// </summary>
+        private void AddDifficulty()
+        {
+            if (volumeLabel == null || volumeUpButton == null || settingsPanel == null) return;
+            ColorBlock look = volumeUpButton.colors;
+
+            const float up = 36f, row = 20f;
+            foreach (Transform child in settingsPanel.transform)
+            {
+                bool volume = child == volumeLabel.transform || child == volumeUpButton.transform
+                              || (volumeDownButton != null && child == volumeDownButton.transform);
+                if (volume || child.name == "Settings Title") ((RectTransform)child).anchoredPosition += Vector2.up * up;
+            }
+
+            float y = volumeLabel.rectTransform.anchoredPosition.y - row;
+            _settingsDifficulty = DifficultyButton.Create(settingsPanel.transform, volumeLabel, look, new Vector2(0f, y));
+            _settingsDifficulty.navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit, selectOnUp = volumeUpButton, selectOnDown = closeSettingsButton
+            };
+            LinkDown(volumeUpButton);
+            LinkDown(volumeDownButton);
+            if (closeSettingsButton != null)
+            {
+                ((RectTransform)closeSettingsButton.transform).anchoredPosition += Vector2.down * 10f;
+                Navigation close = closeSettingsButton.navigation;
+                close.selectOnUp = _settingsDifficulty;
+                closeSettingsButton.navigation = close;
+            }
+
+            if (pauseScreen != null)
+            {
+                _pauseDifficulty = DifficultyButton.Create(pauseScreen.transform, volumeLabel, look, new Vector2(0f, -46f));
+            }
+        }
+
+        private void LinkDown(Button button)
+        {
+            if (button == null) return;
+            Navigation links = button.navigation;
+            links.selectOnDown = _settingsDifficulty;
+            button.navigation = links;
+        }
+
+        /// <summary>True on (or just beside) the pause screen's difficulty button: a tap there must not
+        /// also mean "go on playing".</summary>
+        public bool OnPauseButton(Vector2 screenPoint)
+        {
+            if (_pauseDifficulty == null || !_pauseDifficulty.isActiveAndEnabled) return false;
+            var rect = (RectTransform)_pauseDifficulty.transform;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screenPoint, null, out Vector2 at)) return false;
+            Rect area = rect.rect;
+            return at.x > area.xMin - 12f && at.x < area.xMax + 12f && at.y > area.yMin - 8f && at.y < area.yMax + 8f;
         }
 
         private void Start()
@@ -259,6 +319,8 @@ namespace DarkFantasy.UI
             }
 
             if (pauseScreen != null) pauseScreen.SetActive(state == GameState.Paused);
+            if (state == GameState.Paused) Select(_pauseDifficulty);
+            else if (state == GameState.Playing) Select(null);
             if (hud != null) hud.SetActive(state == GameState.Playing || state == GameState.Paused);
 
             bool over = state == GameState.GameOver;

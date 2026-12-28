@@ -36,8 +36,10 @@ namespace DarkFantasy.Player
         [SerializeField] private int holdFrame = -1;
         [SerializeField] private int[] putAwaySequence = new int[0];
         [SerializeField, Min(1f)] private float poseFps = 20f;
-        [Tooltip("How much faster than poseFps the shield comes off the back and goes back on.")]
-        [SerializeField, Min(0.1f)] private float drawSpeed = 1.8f;
+        [Tooltip("How much faster than poseFps the shield comes off the back.")]
+        [SerializeField, Min(0.1f)] private float drawSpeed = 2.5f;
+        [Tooltip("How much faster than poseFps it goes back on.")]
+        [SerializeField, Min(0.1f)] private float putAwaySpeed = 1.8f;
         [Tooltip("Bullets are stopped from this step of the draw sequence on (when the shield is in front).")]
         [SerializeField, Min(0)] private int blocksFromDrawStep = 2;
 
@@ -205,7 +207,7 @@ namespace DarkFantasy.Player
                     break;
             }
 
-            _poseClock += Time.deltaTime * drawSpeed;
+            _poseClock += Time.deltaTime * (_pose == Pose.PuttingAway ? putAwaySpeed : drawSpeed);
             int step = Mathf.FloorToInt(_poseClock * poseFps);
             _poseFrame = _pose switch
             {

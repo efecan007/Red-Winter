@@ -102,6 +102,8 @@ namespace DarkFantasy.Enemies
         private float _nextJumpAt;
 
         public bool IsDead => _mode == Mode.Dead;
+        private float StunTime => hurtStunTime * Difficulty.SoldierStun;
+        private float AimTime => aimTime * Difficulty.SoldierAim;
 
         /// <summary>
         /// Wave mode: always go after the player wherever they are, instead of guarding a post.
@@ -223,7 +225,7 @@ namespace DarkFantasy.Enemies
                     break;
 
                 case Mode.Hurt:
-                    if (Time.time - _modeStartedAt >= hurtStunTime)
+                    if (Time.time - _modeStartedAt >= StunTime)
                     {
                         SetAction(false);
                         SetMode((_hunting ? PlayerAlive() : CanSeePlayer(loseRange)) ? Mode.Chase : Mode.Patrol);
@@ -260,7 +262,7 @@ namespace DarkFantasy.Enemies
                     float dx = _player.position.x - transform.position.x;
                     // Stop just inside reach rather than walking into the player.
                     int direction = Mathf.Abs(dx) > attackRange * 0.8f * _personalSpace ? (dx > 0f ? 1 : -1) : 0;
-                    Move(direction, chaseSpeed);
+                    Move(direction, chaseSpeed * Difficulty.SoldierSpeed);
                     break;
                 }
                 case Mode.Attack:
@@ -346,14 +348,14 @@ namespace DarkFantasy.Enemies
 
         private void TickShot(float t)
         {
-            if (!_shotFired && t >= aimTime)
+            if (!_shotFired && t >= AimTime)
             {
                 _shotFired = true;
                 gun.Fire(_facing);
                 if (rig != null) rig.Recoil();
             }
 
-            if (t >= aimTime + afterShotTime)
+            if (t >= AimTime + afterShotTime)
             {
                 EndAttack();
             }
@@ -363,7 +365,7 @@ namespace DarkFantasy.Enemies
         {
             if (animator != null) animator.speed = 1f;
             SetAction(false);
-            _nextAttackAt = Time.time + attackCooldown;
+            _nextAttackAt = Time.time + attackCooldown * Difficulty.SoldierWait;
             SetMode(Mode.Chase);
         }
 
@@ -380,7 +382,7 @@ namespace DarkFantasy.Enemies
             }
 
             SetMode(Mode.Hurt);
-            _nextAttackAt = Mathf.Max(_nextAttackAt, Time.time + hurtStunTime + 0.2f);
+            _nextAttackAt = Mathf.Max(_nextAttackAt, Time.time + StunTime + 0.2f);
 
             if (info.Knockback > 0f)
             {

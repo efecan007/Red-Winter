@@ -64,6 +64,7 @@ namespace DarkFantasy.Managers
         private readonly List<EnemyController> _alive = new List<EnemyController>();
         private Phase _phase = Phase.WaitingForStart;
         private int _waveIndex = -1;
+        private int _waveSize;
         private int _spawnedThisWave;
         private int _killedThisWave;
         private float _nextEventAt;
@@ -82,7 +83,8 @@ namespace DarkFantasy.Managers
             if (waves.Length > 0)
             {
                 _waveIndex = waves.Length - 1;
-                _killedThisWave = waves[_waveIndex].enemyCount;
+                _waveSize = Difficulty.Soldiers(waves[_waveIndex].enemyCount);
+                _killedThisWave = _waveSize;
             }
 
             _phase = Phase.Finished;
@@ -90,7 +92,7 @@ namespace DarkFantasy.Managers
         }
         public int CurrentWave => _waveIndex + 1;
         public int WaveCount => waves.Length;
-        public int EnemiesInWave => _waveIndex >= 0 ? waves[_waveIndex].enemyCount : 0;
+        public int EnemiesInWave => _waveIndex >= 0 ? _waveSize : 0;
         public int EnemiesLeftInWave => Mathf.Max(0, EnemiesInWave - _killedThisWave);
 
         /// <summary>Raised whenever wave number or kill count changes.</summary>
@@ -180,6 +182,7 @@ namespace DarkFantasy.Managers
         private void StartWave(int index)
         {
             _waveIndex = index;
+            _waveSize = Difficulty.Soldiers(waves[index].enemyCount);
             _spawnedThisWave = 0;
             _killedThisWave = 0;
             _nextEventAt = Time.time + 0.8f;
@@ -194,12 +197,12 @@ namespace DarkFantasy.Managers
             Wave wave = waves[_waveIndex];
             _alive.RemoveAll(e => e == null || e.IsDead);
 
-            bool moreToSpawn = _spawnedThisWave < wave.enemyCount;
-            if (moreToSpawn && _alive.Count < wave.maxAlive && Time.time >= _nextEventAt)
+            bool moreToSpawn = _spawnedThisWave < _waveSize;
+            if (moreToSpawn && _alive.Count < wave.maxAlive + Difficulty.MoreAtOnce && Time.time >= _nextEventAt)
             {
                 Spawn(wave);
                 _spawnedThisWave++;
-                _nextEventAt = Time.time + wave.spawnInterval;
+                _nextEventAt = Time.time + wave.spawnInterval * Difficulty.SpawnWait;
             }
         }
 
@@ -280,7 +283,7 @@ namespace DarkFantasy.Managers
             _killedThisWave++;
             ProgressChanged?.Invoke();
 
-            if (_killedThisWave < waves[_waveIndex].enemyCount)
+            if (_killedThisWave < _waveSize)
             {
                 return;
             }
@@ -292,7 +295,7 @@ namespace DarkFantasy.Managers
                 {
                     if (_playerHealth != null && _playerHealth.IsAlive && healBetweenWaves > 0f)
                     {
-                        _playerHealth.Heal(healBetweenWaves);
+                        _playerHealth.Heal(healBetweenWaves * Difficulty.Healing);
                     }
 
                     Announced?.Invoke(areaClearedMessage, 2.5f);
@@ -314,7 +317,7 @@ namespace DarkFantasy.Managers
 
             if (_playerHealth != null && _playerHealth.IsAlive && healBetweenWaves > 0f)
             {
-                _playerHealth.Heal(healBetweenWaves);
+                _playerHealth.Heal(healBetweenWaves * Difficulty.Healing);
             }
 
             Announced?.Invoke($"DALGA {CurrentWave} TAMAM!", 2f);

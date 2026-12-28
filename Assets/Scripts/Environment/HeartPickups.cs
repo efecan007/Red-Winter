@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DarkFantasy.Combat;
+using DarkFantasy.Core;
 using DarkFantasy.Player;
 using UnityEngine;
 
@@ -41,11 +42,12 @@ namespace DarkFantasy.Environment
         private readonly List<Heart> _hearts = new List<Heart>();
         private readonly List<int> _free = new List<int>();
         private float _timer;
+        private float Every => relocateEvery * Difficulty.HeartWait;
         private Health _playerHealth;
         private Collider2D _playerCollider;
         private static Sprite _glowSprite;
 
-        public float TimeToMove => Mathf.Max(0f, relocateEvery - _timer);
+        public float TimeToMove => Mathf.Max(0f, Every - _timer);
         public int HeartsOut { get { int n = 0; foreach (Heart h in _hearts) if (h.Out) n++; return n; } }
 
         /// <summary>World positions of the hearts waiting to be picked up.</summary>
@@ -144,12 +146,12 @@ namespace DarkFantasy.Environment
         private void Update()
         {
             _timer += Time.deltaTime;
-            if (_timer >= relocateEvery)
+            if (_timer >= Every)
             {
                 Relocate();
             }
 
-            bool warn = relocateEvery - _timer < warnTime;
+            bool warn = Every - _timer < warnTime;
             foreach (Heart h in _hearts)
             {
                 Animate(h, warn);
@@ -226,7 +228,7 @@ namespace DarkFantasy.Environment
         {
             h.Out = false;
             h.TakenAt = Time.time;
-            _playerHealth.Heal(healAmount);
+            _playerHealth.Heal(healAmount * Difficulty.Healing);
         }
 
         /// <summary>A soft round light, made once in code.</summary>

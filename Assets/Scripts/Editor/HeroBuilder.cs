@@ -120,6 +120,9 @@ namespace DarkFantasy.EditorTools
         // Hero.png: 292x520 px (516 px feet to hair); pivot between the feet. 181 px per unit makes
         // him 2.85 units tall, the same as the soldiers (owner's request).
         private const float HeroPixelsPerUnit = 181f;
+        // The owner wanted him a touch smaller. This scales the whole picture from the feet, with
+        // everything he carries; all other numbers here stay in full-size units.
+        private const float HeroSize = 0.92f;
         // The rifle the man in the factory gives (owner's art): slung on the back behind the shield,
         // shown once owned. 320 px long, drawn about 1.7 units.
         private const string RiflePath = "Assets/Art/Weapons/Rifle.png";
@@ -180,6 +183,7 @@ namespace DarkFantasy.EditorTools
             SpriteRenderer body = visual.GetComponent<SpriteRenderer>();
             body.sprite = EditorBuildUtility.LoadSprite(HeroPath);
             body.sortingOrder = 10;
+            visual.localScale = new Vector3(HeroSize, HeroSize, 1f);
 
             SpriteRenderer sword = Child(visual, "Sword", root.layer);
             sword.sprite = EditorBuildUtility.LoadSprite(SwordPath);

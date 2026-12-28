@@ -229,6 +229,7 @@ namespace DarkFantasy.Enemies
                 held.transform.localPosition = handOffset;
             }
 
+            float lockOnTime = this.lockOnTime * Difficulty.RobotWarning;
             int lockFrames = Mathf.Max(1, lockOnFrames.Length - 2);
             for (float t = 0f; t < lockOnTime; t += Time.deltaTime)
             {
@@ -279,7 +280,7 @@ namespace DarkFantasy.Enemies
             // 3. Boom.
             Explode(target);
             StartCoroutine(BlastEffect(target, 1f));
-            _nextAttack = Time.time + Random.Range(cooldownMin, cooldownMax);
+            _nextAttack = Time.time + Random.Range(cooldownMin, cooldownMax) * Difficulty.RobotWait;
             _attacking = false;
         }
 

@@ -313,7 +313,8 @@ namespace DarkFantasy.UI
                     break;
 
                 case GameState.Paused:
-                    if (since > 0.3f) _held.Add(Key.Escape);
+                    bool onButton = _screens != null && _screens.OnPauseButton(at / Unit);
+                    if (since > 0.3f && !onButton) _held.Add(Key.Escape);
                     break;
 
                 case GameState.GameOver:

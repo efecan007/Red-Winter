@@ -197,7 +197,7 @@ namespace DarkFantasy.Enemies
             ? 1f - Mathf.Clamp01((Time.time - _modeStartedAt) / staggerTime)
             : _stagger;
 
-        private float Speed => _phase >= 4 ? phase4Speed : _phase == 3 ? phase3Speed : _phase == 2 ? phase2Speed : 1f;
+        private float Speed => Difficulty.BossSpeed * (_phase >= 4 ? phase4Speed : _phase == 3 ? phase3Speed : _phase == 2 ? phase2Speed : 1f);
 
         /// <summary>His blows and shots grow with his rage.</summary>
         private float DamageScale => _phase >= 4 ? 1.7f : _phase == 3 ? 1.45f : _phase == 2 ? 1.25f : 1f;
@@ -443,7 +443,7 @@ namespace DarkFantasy.Enemies
         private void Think(float delay)
         {
             SetMode(Mode.Idle);
-            _thinkUntil = Time.time + delay / Speed;
+            _thinkUntil = Time.time + delay * Difficulty.BossThinking / Speed;
         }
 
         private void Decide()
