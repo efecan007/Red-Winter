@@ -86,6 +86,7 @@ namespace DarkFantasy.Environment
             if (!near) return;
 
             _hint.transform.position = _player.transform.position + Vector3.up * 3.1f;
+            UI.TouchControls.OfferUse();
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && (keyboard.eKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
             {
@@ -170,7 +171,7 @@ namespace DarkFantasy.Environment
         {
             _index = index;
             _line.text = lines[index];
-            _more.text = continueHint;
+            _more.text = UI.TouchControls.Reword(continueHint);
             _bubble.enabled = true;
         }
 

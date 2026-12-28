@@ -67,12 +67,11 @@ namespace DarkFantasy.UI
 
             if (now - _startedAt < inputDelay) return;
             Keyboard keyboard = Keyboard.current;
-            Mouse mouse = Mouse.current;
             bool skip = keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
             bool next = (keyboard != null && (keyboard.enterKey.wasPressedThisFrame
                                               || keyboard.numpadEnterKey.wasPressedThisFrame
                                               || keyboard.spaceKey.wasPressedThisFrame))
-                        || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+                        || TouchControls.Clicked;
 
             if (next && now < _shownAt)
             {

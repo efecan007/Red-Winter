@@ -94,6 +94,7 @@ namespace DarkFantasy.Environment
             if (!near) return;
 
             _hint.transform.parent.position = _player.transform.position + Vector3.up * 3.1f;
+            UI.TouchControls.OfferUse();
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
             {

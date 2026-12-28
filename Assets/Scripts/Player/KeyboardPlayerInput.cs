@@ -58,7 +58,8 @@ namespace DarkFantasy.Player
             JumpPressed = keyboard.spaceKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame;
             JumpHeld = keyboard.spaceKey.isPressed || keyboard.wKey.isPressed;
 
-            Mouse mouse = Mouse.current;
+            // By touch, the browser also makes up mouse clicks: those are not attacks.
+            Mouse mouse = DarkFantasy.UI.TouchControls.Active ? null : Mouse.current;
             AttackPressed = keyboard.jKey.wasPressedThisFrame || (mouse != null && mouse.leftButton.wasPressedThisFrame);
             RollPressed = keyboard.lKey.wasPressedThisFrame;
             FireHeld = keyboard.uKey.isPressed;

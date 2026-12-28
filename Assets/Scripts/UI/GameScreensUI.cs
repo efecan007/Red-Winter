@@ -68,6 +68,10 @@ namespace DarkFantasy.UI
             if (volumeDownButton != null) volumeDownButton.onClick.AddListener(() => ChangeVolume(-VolumeStep));
             if (volumeUpButton != null) volumeUpButton.onClick.AddListener(() => ChangeVolume(VolumeStep));
             RefreshVolumeLabel();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // A web page cannot close itself.
+            if (quitButton != null) quitButton.gameObject.SetActive(false);
+#endif
         }
 
         private void Start()

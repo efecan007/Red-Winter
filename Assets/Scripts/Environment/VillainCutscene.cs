@@ -145,6 +145,7 @@ namespace DarkFantasy.Environment
             if (!near) return;
 
             _hint.transform.position = hero + Vector3.up * 3.1f;
+            if (ready) UI.TouchControls.OfferUse();
             Keyboard keyboard = Keyboard.current;
             if (ready && _player.IsGrounded && keyboard != null
                 && (keyboard.eKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame))
@@ -325,7 +326,7 @@ namespace DarkFantasy.Environment
             _line.text = text;
             _who.text = heroSpeaks ? heroName : villainName;
             _who.color = heroSpeaks ? new Color(0.55f, 0.85f, 1f) : new Color(1f, 0.45f, 0.4f);
-            _more.text = continueHint;
+            _more.text = UI.TouchControls.Reword(continueHint);
             _bubble.enabled = true;
             int shownAt = Time.frameCount;
             _skip = false;

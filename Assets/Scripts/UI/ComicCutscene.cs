@@ -159,7 +159,6 @@ namespace DarkFantasy.UI
         private void HandleInput(float now)
         {
             Keyboard keyboard = Keyboard.current;
-            Mouse mouse = Mouse.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 Finish();
@@ -169,7 +168,7 @@ namespace DarkFantasy.UI
             bool next = (keyboard != null && (keyboard.enterKey.wasPressedThisFrame
                                               || keyboard.numpadEnterKey.wasPressedThisFrame
                                               || keyboard.spaceKey.wasPressedThisFrame))
-                        || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+                        || TouchControls.Clicked;
             if (!next || _shown == 0)
             {
                 return;
@@ -231,7 +230,7 @@ namespace DarkFantasy.UI
                 return;
             }
 
-            prompt.text = _shown >= panels.Length ? startHint : nextHint;
+            prompt.text = TouchControls.Reword(_shown >= panels.Length ? startHint : nextHint);
             prompt.enabled = _shown > 0 && Mathf.FloorToInt(now / blinkInterval) % 2 == 0;
         }
 

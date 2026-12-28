@@ -197,6 +197,7 @@ namespace DarkFantasy.Environment
             bool near = playing && Mathf.Abs(_player.transform.position.x - door.center.x) <= useRange
                         && (reachBelow <= 0f || _player.transform.position.y >= door.y - reachBelow);
             _hint.text = near ? (_open ? useHint : lockedHint) : string.Empty;
+            if (near && _open) UI.TouchControls.OfferUse();
             if (near)
             {
                 Vector3 at = _player.transform.position + Vector3.up * 3.1f;

@@ -23,6 +23,8 @@ namespace DarkFantasy.CameraSystem
         [SerializeField] private Rect bounds = new Rect(0f, 0f, 76f, 17f);
 
         private Camera _camera;
+        private UnityEngine.Rendering.Universal.PixelPerfectCamera _pixelPerfect;
+        private float _levelSize, _fittedSize;
         private Vector3 _velocity;
         private float _lookAhead;
         private float _lookAheadVelocity;
@@ -52,10 +54,23 @@ namespace DarkFantasy.CameraSystem
         {
             _camera = GetComponent<Camera>();
             _followPosition = transform.position;
+            _levelSize = _fittedSize = _camera.orthographicSize;
+            _pixelPerfect = GetComponent<UnityEngine.Rendering.Universal.PixelPerfectCamera>();
+        }
+
+        /// <summary>On a screen wider than the whole level (a phone), moves in until the level fills it.</summary>
+        private void FitWidth()
+        {
+            if (!clampToBounds || !_camera.orthographic || (_pixelPerfect != null && _pixelPerfect.enabled)) return;
+            // Someone else set the size (the dance room): that is the one to fit now.
+            if (!Mathf.Approximately(_camera.orthographicSize, _fittedSize)) _levelSize = _camera.orthographicSize;
+            _fittedSize = Mathf.Min(_levelSize, bounds.width * 0.5f / _camera.aspect);
+            _camera.orthographicSize = _fittedSize;
         }
 
         private void Start()
         {
+            FitWidth();
             SnapToTarget();
         }
 
@@ -66,6 +81,7 @@ namespace DarkFantasy.CameraSystem
                 return;
             }
 
+            FitWidth();
             float dt = Time.deltaTime;
             if (dt > 0f)
             {
