@@ -8939,6 +8939,13 @@ MonoBehaviour:
   bobSpeed: 1.6
   maxLean: 7
   phase: 0
+  backSprite: {fileID: 21300000, guid: 57f5951715214a1da2c44e9f7993ccd4, type: 3}
+  armSprite: {fileID: 21300000, guid: 0b69d0d50d194961b953198b52cce00e, type: 3}
+  backNozzles:
+  - {x: -0.93, y: 0.36}
+  - {x: -0.33, y: 0.29}
+  armHand: {x: 0, y: 0.29}
+  turnTime: 0.8
 --- !u!4 &1554161988
 Transform:
   m_ObjectHideFlags: 0
@@ -9486,8 +9493,8 @@ MonoBehaviour:
   title: "KIZIL KI\u015E"
   castHeader: KARAKTERLER
   cast:
-  - role: "H\xDCSEY\u0130N (ANA KARAKTER)"
-    name: "H\xDCSEY\u0130N"
+  - role: 
+    name: ANA KARAKTER
   - role: KOMUTAN
     name: EFE CAN
   - role: "FABR\u0130KADAK\u0130 ADAM"

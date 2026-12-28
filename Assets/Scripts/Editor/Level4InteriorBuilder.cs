@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 namespace DarkFantasy.EditorTools
 {
     /// <summary>
-    /// Inside the Level 4 bunker (the owner's painting): Hüseyin comes in through the big open
+    /// Inside the Level 4 bunker (the owner's painting): the hero comes in through the big open
     /// blast door on the left, walks the concrete floor and the grated walkway, and up the ramp onto
     /// the raised deck on the right. The door takes him back out to the bunker gate. Artun stands on
     /// the walkway and talks to him (E). After that talk the little ladder off the walkway takes him
@@ -41,7 +41,7 @@ namespace DarkFantasy.EditorTools
         private static string Stamp => CombatSetupBuilder.SetupVersion + "." + BuildVersion;
 
         // The painting is 2720x1530; its top 225 rows (ceiling, where a HUD was painted) are cut off,
-        // leaving 2720x1305. Hüseyin (2.9 units) should be about 210 px tall in it (a barrel is ~95 px),
+        // leaving 2720x1305. The hero (2.9 units) should be about 210 px tall in it (a barrel is ~95 px),
         // so the map is drawn 1305 / 210 * 2.9 = 18 units tall and the camera shows its full height.
         private const float MapPixelHeight = 1305f;
         private const float MapPixelWidth = 2720f;

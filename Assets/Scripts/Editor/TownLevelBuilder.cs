@@ -69,7 +69,7 @@ namespace DarkFantasy.EditorTools
         private const int FirstSolidGroundRow = 15;
 
         internal const string ControlsText =
-            "A/D veya \u2190 \u2192  y\u00fcr\u00fc    Space/W  z\u0131pla    J/Sol t\u0131k  sald\u0131r    K  kalkan    L  yuvarlan    W/S  t\u0131rman    Esc  duraklat";
+            "A/D veya \u2190 \u2192  y\u00fcr\u00fc    Shift  ko\u015f    Space/W  z\u0131pla    J/Sol t\u0131k  sald\u0131r    K  kalkan    L  yuvarlan    W/S  t\u0131rman    Esc  duraklat";
 
         private static readonly Color AmbientColor = new Color(0.82f, 0.78f, 0.95f);
         private static readonly Color LampColor = new Color(1f, 0.72f, 0.38f);

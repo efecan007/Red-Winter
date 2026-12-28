@@ -54,6 +54,8 @@ namespace DarkFantasy.Enemies
         /// <summary>A wave is under way (some of it not yet spawned or still alive).</summary>
         public bool Busy => _wave != null;
         public int AliveCount { get { Prune(); return _alive.Count; } }
+        /// <summary>Enemies of the wave under way that have still to come in.</summary>
+        public int NotYetOut => _wave == null ? 0 : _wave.soldiers - _soldiersSpawned + _wave.robots - _robotsSpawned;
         public int WaveCount => waves.Length;
 
         private void Start()

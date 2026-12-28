@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 namespace DarkFantasy.Environment
 {
     /// <summary>
-    /// The hidden dance room (owner's wish): pressing Shift twice in the factory hall sends Hüseyin
+    /// The hidden dance room (owner's wish): pressing Shift twice in the factory hall sends the hero
     /// to the disco room, where he breakdances without a stop to the room's own song and cannot be
     /// moved. Shift twice again brings him back to the spot he left, and everything goes on from
     /// there (the hall's music too, from where it stopped). The room sits far off in the same scene,
@@ -31,7 +31,7 @@ namespace DarkFantasy.Environment
         [SerializeField] private AudioClip music = null;
 
         [Header("Keys")]
-        [Tooltip("Two Shift presses within this many seconds switch rooms.")]
+        [Tooltip("Two Shift presses within this many seconds (standing still) switch rooms.")]
         [SerializeField, Min(0.05f)] private float doublePressTime = 0.4f;
 
         private PlayerController _player;
@@ -81,6 +81,13 @@ namespace DarkFantasy.Environment
 
             if (!keyboard.leftShiftKey.wasPressedThisFrame && !keyboard.rightShiftKey.wasPressedThisFrame)
             {
+                return;
+            }
+
+            // Shift is also the run key: only pressing it twice while standing still counts.
+            if (!_inside && Mathf.Abs(_player.Velocity.x) > 0.5f)
+            {
+                _lastShiftAt = float.NegativeInfinity;
                 return;
             }
 

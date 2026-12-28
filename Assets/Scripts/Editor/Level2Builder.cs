@@ -34,7 +34,7 @@ namespace DarkFantasy.EditorTools
         private const string CutsceneFolder = "Assets/Art/Cutscene";
         private const string PagePath = CutsceneFolder + "/Page.png";
         private const string CutsceneName = "Comic Cutscene";
-        // After the Komutan falls: the same page layout, new words (he swears to meet Hüseyin again).
+        // After the Komutan falls: the same page layout, new words (he swears to meet the hero again).
         private const string OutroName = "Comic Outro";
 
         // Boss: BossSheet.png holds 4 rows of 8 cells (320x280 px): walk, sabre, draw pistol,
@@ -246,6 +246,15 @@ namespace DarkFantasy.EditorTools
             }
 
             ImportBossSheet();
+        }
+
+        /// <summary>One even walk cycle of the Komutan: the sheet draws both strides twice in a row,
+        /// which reads as a limp, so frames 4 and 7 are left out.</summary>
+        internal static Sprite[] LoadBossWalkCycle()
+        {
+            ImportBossSheet();
+            Dictionary<string, Sprite> sprites = EditorBuildUtility.LoadSpritesByName(BossSheetPath);
+            return new[] { 0, 1, 2, 3, 5, 6 }.Select(i => sprites[$"{BossRows[0]}_{i}"]).ToArray();
         }
 
         internal static void ImportBossSheet()
@@ -607,7 +616,7 @@ namespace DarkFantasy.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void SetSprites(SerializedProperty list, Sprite[] sprites)
+        internal static void SetSprites(SerializedProperty list, Sprite[] sprites)
         {
             list.arraySize = sprites.Length;
             for (int i = 0; i < sprites.Length; i++)

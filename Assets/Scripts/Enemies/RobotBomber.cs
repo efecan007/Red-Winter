@@ -62,6 +62,7 @@ namespace DarkFantasy.Enemies
         private const float BombFramesPerSecond = 14f;
 
         private Health _health;
+        private DarkFantasy.Environment.FlyingRobot _flyer;
         private SpriteRenderer _bodyRenderer;
         private Color _bodyColor = Color.white;
         private SpriteRenderer _marker, _held, _bomb;
@@ -85,6 +86,7 @@ namespace DarkFantasy.Enemies
             _camera = Camera.main;
             _nextAttack = Time.time + firstDelay;
 
+            _flyer = GetComponent<DarkFantasy.Environment.FlyingRobot>();
             if (body != null) _bodyRenderer = body.GetComponent<SpriteRenderer>();
             if (_bodyRenderer != null) _bodyColor = _bodyRenderer.color;
             _health = GetComponent<Health>();
@@ -100,8 +102,7 @@ namespace DarkFantasy.Enemies
             _flashUntil = Time.time + 0.12f;
             if (_health == null || !_health.IsAlive) return;
             StartCoroutine(Jolt(info.Direction));
-            var flyer = GetComponent<DarkFantasy.Environment.FlyingRobot>();
-            if (flyer != null) flyer.Dodge(dodgeHeight, dodgeTime);
+            if (_flyer != null) _flyer.Dodge(dodgeHeight, dodgeTime);
             _nextAttack = Mathf.Min(_nextAttack, Time.time + retaliateWithin);
         }
 
@@ -136,8 +137,7 @@ namespace DarkFantasy.Enemies
             if (_held != null) Destroy(_held.gameObject);
             if (_bomb != null) Destroy(_bomb.gameObject);
             foreach (Collider2D hitBox in GetComponents<Collider2D>()) hitBox.enabled = false;
-            var flyer = GetComponent<DarkFantasy.Environment.FlyingRobot>();
-            if (flyer != null) flyer.enabled = false;
+            if (_flyer != null) _flyer.enabled = false;
             EnemyController.ReportOtherKill();
             StartCoroutine(FallAndExplode());
         }
@@ -244,7 +244,11 @@ namespace DarkFantasy.Enemies
                 {
                     float grow = Mathf.Clamp01(t / 0.3f);
                     held.transform.localScale = Vector3.one * grow;
-                    held.transform.localPosition = handOffset + Vector2.up * Mathf.Sin(t * 9f) * 0.03f;
+                    // As it turns round, the bomb goes with the fist: behind it while its back shows.
+                    Vector2 hand = _flyer != null ? _flyer.HandAt(handOffset) : handOffset;
+                    held.transform.localPosition = hand + Vector2.up * Mathf.Sin(t * 9f) * 0.03f;
+                    bool hidden = _flyer != null && _flyer.ShowsBack && _bodyRenderer != null;
+                    held.sortingOrder = hidden ? _bodyRenderer.sortingOrder - 1 : bombOrder;
                 }
 
                 yield return null;

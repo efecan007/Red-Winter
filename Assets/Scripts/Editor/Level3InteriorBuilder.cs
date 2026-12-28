@@ -16,7 +16,7 @@ using Object = UnityEngine.Object;
 namespace DarkFantasy.EditorTools
 {
     /// <summary>
-    /// Inside the Level 3 factory (the owner's painting): Hüseyin comes in through the door on the
+    /// Inside the Level 3 factory (the owner's painting): the hero comes in through the door on the
     /// left; the man sitting on a crate talks to him (a comic) and gives him the rifle, which he
     /// then carries on his back. No soldiers here.
     /// </summary>
@@ -30,7 +30,7 @@ namespace DarkFantasy.EditorTools
         private const string ComicName = "Comic Talk";
 
         // 1: the hall, the door on the left, the man with the rifle.
-        // 2: map cropped and drawn smaller, camera zoomed in (the man was too big for Hüseyin).
+        // 2: map cropped and drawn smaller, camera zoomed in (the man was too big for the hero).
         // 3: no pixel-perfect camera here (it kept its own size): a fixed orthographic size.
         // 4: the left door leads back out to Level 3 once he has the rifle.
         // 5: the hidden dance room (Shift twice), far off in the same scene.
@@ -40,7 +40,7 @@ namespace DarkFantasy.EditorTools
 
         // The painting is 2720x1530; its top 205 rows (roof beams, where a HUD was painted) are cut
         // off, leaving 2720x1325. It is drawn 12 units tall with the camera zoomed in to match
-        // (orthographic size 6), so the man on the crate is in scale with Hüseyin.
+        // (orthographic size 6), so the man on the crate is in scale with the hero.
         private const float MapHeight = 12f;
         private const float MapPixelHeight = 1325f;
         private const float MapPixelWidth = 2720f;
@@ -56,7 +56,7 @@ namespace DarkFantasy.EditorTools
         private const float ManHeadPixelY = 890f;
 
         // The hidden dance room (owner's painting and breakdance sheet, owner's song). The painting is
-        // 2720x1530 at 70 px per unit (the doors come out a little taller than Hüseyin); it is put far to
+        // 2720x1530 at 70 px per unit (the doors come out a little taller than the hero); it is put far to
         // the right of the hall. He dances in the middle of the lit floor.
         private const string DanceRoomPath = "Assets/Art/Level3/DanceRoom.jpg";
         private const string DanceFramesPath = "Assets/Art/Hero/HeroDance.png";

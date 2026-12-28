@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 namespace DarkFantasy.Player
 {
     /// <summary>
-    /// Rigidbody2D driven side-on movement: run, jump with variable height, sprite facing
+    /// Rigidbody2D driven side-on movement: walk, run (Shift), jump with variable height, sprite facing
     /// and the Idle / Walk / Jump / Fall locomotion state. Reads intent through
     /// <see cref="IPlayerInput"/> only, so it has no idea which device is driving it.
     /// Visuals are handled separately by <see cref="PlayerAnimator"/>.
@@ -19,8 +19,10 @@ namespace DarkFantasy.Player
         private const float VerticalSpeedThreshold = 0.01f;
 
         [Header("Movement")]
-        [Tooltip("Top horizontal speed in units per second.")]
+        [Tooltip("Top walking speed in units per second.")]
         [SerializeField, Min(0f)] private float moveSpeed = 6f;
+        [Tooltip("Running (Shift held) is this many times the walking speed.")]
+        [SerializeField, Min(1f)] private float runMultiplier = 1.5f;
         [Tooltip("How fast the player reaches top speed (units/s²).")]
         [SerializeField, Min(0f)] private float acceleration = 60f;
         [Tooltip("How fast the player stops when there is no input (units/s²).")]
@@ -53,6 +55,7 @@ namespace DarkFantasy.Player
         private float _jumpBufferedUntil = float.NegativeInfinity;
         private float _lastJumpTime = float.NegativeInfinity;
         private bool _jumpCutApplied;
+        private bool _wasGrounded;
         private int _facing = 1;
 
         /// <summary>Raised whenever <see cref="State"/> changes, with (previous, current).</summary>
@@ -71,7 +74,16 @@ namespace DarkFantasy.Player
 
         public Vector2 Velocity => ScriptedVelocity ?? (_body != null ? _body.linearVelocity : Vector2.zero);
 
+        /// <summary>Walking speed; running goes above it.</summary>
         public float MoveSpeed => moveSpeed;
+
+        /// <summary>True while he runs. Starts on the ground; a jump keeps the run going.</summary>
+        public bool IsRunning { get; private set; }
+
+        /// <summary>0 at walking speed or below, 1 at full running speed.</summary>
+        public float Run01 => runMultiplier > 1f && moveSpeed > 0f
+            ? Mathf.Clamp01((Mathf.Abs(Velocity.x) / moveSpeed - 1f) / (runMultiplier - 1f))
+            : 0f;
 
         public float JumpForce => jumpForce;
 
@@ -181,9 +193,12 @@ namespace DarkFantasy.Player
                 // The ladder moves the body; a jump pressed on it must not fire after letting go.
                 CancelJump();
                 SetState(PlayerMovementState.Idle);
+                IsRunning = false;
+                _wasGrounded = false;
                 return;
             }
 
+            UpdateRunning();
             ApplyHorizontalMovement(_input.Move);
             ApplyJump();
             ApplyBetterGravity();
@@ -220,6 +235,24 @@ namespace DarkFantasy.Player
             }
         }
 
+        private void UpdateRunning()
+        {
+            // No running mid-swing or behind the raised shield (both slow him down).
+            bool wants = _input.RunHeld && Mathf.Abs(_input.Move) > MoveDeadZone
+                         && !MovementLocked && MoveSpeedMultiplier >= 1f;
+            bool grounded = IsGrounded;
+            IsRunning = wants && (grounded || IsRunning);
+
+            // Running off the top of a slope must not throw him into the air.
+            if (IsRunning && _wasGrounded && !grounded && Time.time - _lastJumpTime > jumpCooldown
+                && _body.linearVelocity.y > 0f)
+            {
+                _body.linearVelocity = new Vector2(_body.linearVelocity.x, 0f);
+            }
+
+            _wasGrounded = grounded;
+        }
+
         private void ApplyHorizontalMovement(float moveAxis)
         {
             Vector2 velocity = _body.linearVelocity;
@@ -232,7 +265,7 @@ namespace DarkFantasy.Player
                 return;
             }
 
-            float target = moveAxis * moveSpeed * MoveSpeedMultiplier;
+            float target = moveAxis * moveSpeed * MoveSpeedMultiplier * (IsRunning ? runMultiplier : 1f);
             float rate = Mathf.Abs(target) > MoveDeadZone ? acceleration : deceleration;
 
             if (!IsGrounded)

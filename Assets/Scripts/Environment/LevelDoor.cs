@@ -10,7 +10,7 @@ namespace DarkFantasy.Environment
 {
     /// <summary>
     /// A painted door the hero can walk into once every wave of the level is beaten. Standing in
-    /// front of it, E or ↑ opens it: the doors swing open on a dark inside, Hüseyin walks in
+    /// front of it, E or ↑ opens it: the doors swing open on a dark inside, the hero walks in
     /// (getting smaller, as the door is further back in the painting) and the next scene loads.
     /// With no next scene yet he steps back out after a "coming soon" note.
     /// </summary>

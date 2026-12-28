@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 namespace DarkFantasy.EditorTools
 {
     /// <summary>
-    /// Level 4: the bunker gate at night (the owner's painting). Hüseyin walks on the iron platform
+    /// Level 4: the bunker gate at night (the owner's painting). The hero walks on the iron platform
     /// in front of the gate, drawn in scale with it; the whole painting is in view. Four waves of
     /// soldiers (from both deck ends and the gate); the sandbag pile on the right of the deck is an
     /// obstacle the hero and the soldiers jump over (and take cover behind: bullets stop in it).

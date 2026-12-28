@@ -19,7 +19,7 @@ namespace DarkFantasy.EditorTools
 {
     /// <summary>
     /// Builds Level 5 (the fortress, the owner's painting, its painted HUD removed) from the Town
-    /// scene. Hüseyin arrives from the red door upstairs in Level 4; a two-page comic plays (the
+    /// scene. The hero arrives from the red door upstairs in Level 4; a two-page comic plays (the
     /// Komutan, with Artun and the man from the factory hall at his side, tells him their help was
     /// all his plan), then the Komutan's last fight starts in front of the gate.
     /// </summary>

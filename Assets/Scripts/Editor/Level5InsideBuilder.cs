@@ -303,7 +303,7 @@ namespace DarkFantasy.EditorTools
 
         /// <summary>His reinforcements: wave 1 (3 robots, 4 soldiers) while he waits on the iron
         /// walkway at 40%, wave 2 (5 robots, 9 soldiers) at 10% while he fights on. When he and all
-        /// of them are down, the finale comic: Hüseyin's sabre goes into him.</summary>
+        /// of them are down, the finale comic: the hero's sabre goes into him.</summary>
         private static void CreateWaves(BossController boss, float width, float groundY)
         {
             if (boss == null) return;
@@ -472,7 +472,7 @@ namespace DarkFantasy.EditorTools
             // The owner's cast list.
             (string role, string name)[] cast =
             {
-                ("HÜSEYİN (ANA KARAKTER)", "HÜSEYİN"),
+                ("", "ANA KARAKTER"),
                 ("KOMUTAN", "EFE CAN"),
                 ("FABRİKADAKİ ADAM", "EGE CAN"),
                 ("SIĞINAKTAKİ ADAM", "ARTUN"),

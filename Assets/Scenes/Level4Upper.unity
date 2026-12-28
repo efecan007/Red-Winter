@@ -741,6 +741,13 @@ MonoBehaviour:
   bobSpeed: 1.6
   maxLean: 7
   phase: 0.6
+  backSprite: {fileID: 21300000, guid: 57f5951715214a1da2c44e9f7993ccd4, type: 3}
+  armSprite: {fileID: 21300000, guid: 0b69d0d50d194961b953198b52cce00e, type: 3}
+  backNozzles:
+  - {x: -0.93, y: 0.36}
+  - {x: -0.33, y: 0.29}
+  armHand: {x: 0, y: 0.29}
+  turnTime: 0.8
 --- !u!1 &134740590
 GameObject:
   m_ObjectHideFlags: 0
@@ -4012,6 +4019,13 @@ MonoBehaviour:
   bobSpeed: 1.6
   maxLean: 7
   phase: 0.15
+  backSprite: {fileID: 21300000, guid: 57f5951715214a1da2c44e9f7993ccd4, type: 3}
+  armSprite: {fileID: 21300000, guid: 0b69d0d50d194961b953198b52cce00e, type: 3}
+  backNozzles:
+  - {x: -0.93, y: 0.36}
+  - {x: -0.33, y: 0.29}
+  armHand: {x: 0, y: 0.29}
+  turnTime: 0.8
 --- !u!1 &825812405
 GameObject:
   m_ObjectHideFlags: 0
@@ -10673,6 +10687,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DarkFantasy.Environment.VillainCutscene
   figure: {fileID: 1476920883}
   faceHero: {fileID: 2123706584}
+  walkFrames:
+  - {fileID: 1913852729, guid: 52e6d61dd8ce149049d1928946994562, type: 3}
+  - {fileID: -1968961967, guid: 52e6d61dd8ce149049d1928946994562, type: 3}
+  - {fileID: 1659637658, guid: 52e6d61dd8ce149049d1928946994562, type: 3}
+  - {fileID: -885185445, guid: 52e6d61dd8ce149049d1928946994562, type: 3}
+  - {fileID: -1525281409, guid: 52e6d61dd8ce149049d1928946994562, type: 3}
+  - {fileID: -1990422893, guid: 52e6d61dd8ce149049d1928946994562, type: 3}
+  standFrame: 2
+  unitsPerFrame: 0.38
   door: {fileID: 2134964202}
   comic: {fileID: 1484762321}
   path:
@@ -10687,7 +10710,7 @@ MonoBehaviour:
   lockedHint: "\xD6NCE ROBOTLARI YOK ET!"
   continueHint: 'E: DEVAM'
   villainName: KOMUTAN
-  heroName: "H\xDCSEY\u0130N"
+  heroName: KAHRAMAN
   lines:
   - "SONUNDA TEKRAR KAR\u015EILA\u015ETIK."
   - '>EVET, SONUNDA...'

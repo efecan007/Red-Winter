@@ -15,16 +15,22 @@ namespace DarkFantasy.Environment
     /// <summary>
     /// The commander in the control room. While the flying robots are alive he only watches; once
     /// they are down, walking up to him shows "E: KONUŞ" and E starts a cutscene: black bars slide
-    /// in, he and Hüseyin trade lines on a comic page (or, without one, in speech bubbles), then he
-    /// walks off along the path (floor, stairs down, deck) to the red door with Hüseyin following,
+    /// in, he and the hero trade lines on a comic page (or, without one, in speech bubbles), then he
+    /// walks off along the path (floor, stairs down, deck) to the red door with the hero following,
     /// both go in, and the next scene loads. With no next scene yet a "coming soon" note shows and
-    /// Hüseyin steps back out alone.
+    /// the hero steps back out alone.
     /// </summary>
     public class VillainCutscene : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer figure = null;
         [Tooltip("Stops him turning to the hero while he walks.")]
         [SerializeField] private FaceHero faceHero = null;
+        [Tooltip("His drawn walk, one even cycle (two steps). Empty: the standing picture sways along instead.")]
+        [SerializeField] private Sprite[] walkFrames = new Sprite[0];
+        [Tooltip("Which walk frame has his feet together; he waits at the door in it.")]
+        [SerializeField, Min(0)] private int standFrame = 2;
+        [Tooltip("World units he covers per walk frame, so his boots do not slide.")]
+        [SerializeField, Min(0.05f)] private float unitsPerFrame = 0.38f;
         [SerializeField] private LevelDoor door = null;
         [Tooltip("The talk as a comic page (like level 2). Empty: the lines below in speech bubbles instead.")]
         [SerializeField] private ComicCutscene comic = null;
@@ -37,8 +43,8 @@ namespace DarkFantasy.Environment
         [SerializeField] private string lockedHint = "ÖNCE ROBOTLARI YOK ET!";
         [SerializeField] private string continueHint = "E: DEVAM";
         [SerializeField] private string villainName = "KOMUTAN";
-        [SerializeField] private string heroName = "HÜSEYİN";
-        [Tooltip("Lines in order; those starting with '>' are Hüseyin's (the '>' is not shown).")]
+        [SerializeField] private string heroName = "KAHRAMAN";
+        [Tooltip("Lines in order; those starting with '>' are the hero's (the '>' is not shown).")]
         [SerializeField, TextArea] private string[] lines =
         {
             "SONUNDA TEKRAR KARŞILAŞTIK.",
@@ -46,7 +52,7 @@ namespace DarkFantasy.Environment
             "GEL, SANA BİR ŞEY GÖSTERECEĞİM.",
         };
         [SerializeField, Min(0.5f)] private float walkSpeed = 3.2f;
-        [Tooltip("How far behind him Hüseyin follows.")]
+        [Tooltip("How far behind him the hero follows.")]
         [SerializeField, Min(0.5f)] private float followGap = 2f;
         [Tooltip("How far before the door's middle each of them stops before stepping in.")]
         [SerializeField, Min(0f)] private float stepInDistance = 0.9f;
@@ -67,6 +73,7 @@ namespace DarkFantasy.Environment
         private Text _more;
         private Text _note;
         private RectTransform _barTop, _barBottom;
+        private float _walked;
         private bool _busy;
         private bool _done;
         private readonly List<GameObject> _hidden = new List<GameObject>();
@@ -202,9 +209,16 @@ namespace DarkFantasy.Environment
                 HideBubble();
             }
 
-            // Off to the door: he leads, Hüseyin follows a few steps behind.
+            // Off to the door: he leads, the hero follows a few steps behind.
             if (faceHero != null) faceHero.enabled = false;
-            if (figure != null) figure.flipX = false;
+            if (figure != null)
+            {
+                figure.flipX = false;
+                // The breathing (FaceHero) may have stopped halfway.
+                figure.transform.localScale = Vector3.one;
+            }
+
+            _walked = 0f;
             _player.SetFacing(1);
             float end = PathLength();
             float doorX = door != null ? door.DoorRect.center.x : path[path.Length - 1].x;
@@ -219,7 +233,9 @@ namespace DarkFantasy.Environment
             {
                 float dt = Time.deltaTime;
                 clock += dt;
+                float villainBefore = sv;
                 sv = Mathf.MoveTowards(sv, stop, walkSpeed * dt);
+                _walked += sv - villainBefore;
                 PlaceVillain(sv, clock, sv < stop);
 
                 // He waits until the commander is ahead, then keeps the gap.
@@ -236,7 +252,7 @@ namespace DarkFantasy.Environment
             _player.ScriptedVelocity = Vector2.zero;
             yield return new WaitForSeconds(0.25f);
 
-            // The door opens; he goes in first, Hüseyin after him.
+            // The door opens; he goes in first, the hero after him.
             float size = door != null ? door.SizeAtDoor : 0.85f;
             float doorFloor = door != null ? door.DoorRect.y + 0.02f : PointAt(end).y;
             if (door != null) yield return door.SwingDoors(0f, 1f, 0.45f);
@@ -262,7 +278,7 @@ namespace DarkFantasy.Environment
                 yield break;
             }
 
-            // Nothing behind the door yet: a note, then Hüseyin comes back out alone.
+            // Nothing behind the door yet: a note, then the hero comes back out alone.
             Rect r = door != null ? door.DoorRect : new Rect(doorX, doorFloor, 1f, 2f);
             Vector3 noteAt = new Vector3(r.center.x, r.yMax + 1.4f, 0f);
             Camera cam = Camera.main;
@@ -365,12 +381,29 @@ namespace DarkFantasy.Environment
         private void PlaceVillain(float s, float clock, bool stepping)
         {
             Vector2 at = PointAt(s);
+            if (HasWalk)
+            {
+                transform.position = new Vector3(at.x, at.y - 0.05f, transform.position.z);
+                ShowWalk(stepping);
+                return;
+            }
+
             float bob = stepping ? Mathf.Abs(Mathf.Sin(clock * 9f)) * 0.08f : 0f;
             transform.position = new Vector3(at.x, at.y - 0.05f + bob, transform.position.z);
             if (figure != null)
             {
                 figure.transform.localRotation = Quaternion.Euler(0f, 0f, stepping ? -3f + Mathf.Sin(clock * 9f) * 1.5f : 0f);
             }
+        }
+
+        private bool HasWalk => figure != null && walkFrames != null && walkFrames.Length > 0;
+
+        /// <summary>The walk frame for the distance covered so far, or feet together when he stands.</summary>
+        private void ShowWalk(bool stepping)
+        {
+            int frame = stepping ? Mathf.FloorToInt(_walked / unitsPerFrame) : standFrame;
+            Sprite sprite = walkFrames[frame % walkFrames.Length];
+            if (sprite != null) figure.sprite = sprite;
         }
 
         private IEnumerator Move(Transform who, Vector3 from, Vector3 to, Vector3 fromScale, Vector3 toScale, float time, bool villain)
@@ -381,7 +414,13 @@ namespace DarkFantasy.Environment
                 float k = Mathf.SmoothStep(0f, 1f, t / time);
                 who.position = Vector3.Lerp(from, to, k);
                 who.localScale = Vector3.Lerp(fromScale, toScale, k);
-                if (villain)
+                if (villain && HasWalk)
+                {
+                    // At least a slow step while he shrinks into the doorway.
+                    _walked += Mathf.Max(Vector3.Distance(who.position, last), walkSpeed * 0.5f * Time.deltaTime);
+                    ShowWalk(true);
+                }
+                else if (villain)
                 {
                     if (figure != null) figure.transform.localRotation = Quaternion.Euler(0f, 0f, -3f + Mathf.Sin(t * 9f) * 1.5f);
                     who.position += Vector3.up * Mathf.Abs(Mathf.Sin(t * 9f)) * 0.06f * (1f - k);

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace DarkFantasy.EditorTools
 {
     /// <summary>
-    /// Turns the player into the owner-supplied hero picture (Hüseyin). The picture has a single
+    /// Turns the player into the owner-supplied hero picture. The picture has a single
     /// pose, so <see cref="HeroRig"/> animates it in code. The warrior's sword and slash effects
     /// are cut from the Fantasy Warrior sheets and kept; the shield is left as it is.
     /// </summary>
@@ -15,7 +15,7 @@ namespace DarkFantasy.EditorTools
         private const string Folder = "Assets/Art/Hero";
         private const string HeroPath = Folder + "/Hero.png";
         private const string SwordPath = Folder + "/Sword.png";
-        // Hüseyin2.png: 8 walk and 8 roll frames, cut and scaled to the hero picture's size.
+        // The owner's sheet: 8 walk and 8 roll frames, cut and scaled to the hero picture's size.
         private const string WalkPath = Folder + "/HeroWalk.png";
         private const string RollPath = Folder + "/HeroRoll.png";
         // Owner's shield sheet: 16 frames of pulling the shield off the back, holding it and putting

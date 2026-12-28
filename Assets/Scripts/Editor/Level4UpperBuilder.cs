@@ -18,7 +18,7 @@ using Object = UnityEngine.Object;
 namespace DarkFantasy.EditorTools
 {
     /// <summary>
-    /// The bunker's upper floor (the owner's painting, "ЭТАЖ 2 - СЕКТОР УПРАВЛЕНИЯ"). Hüseyin
+    /// The bunker's upper floor (the owner's painting, "ЭТАЖ 2 - СЕКТОР УПРАВЛЕНИЯ"). The hero
     /// comes up through the big door on the left, walks the rising walkway, the stairs up to the
     /// control room and the stairs down on its right to the deck by the red door. Under it all
     /// (as downstairs) a grated walkway, a ramp up to the deck and a ladder to the snow. The left
@@ -102,6 +102,12 @@ namespace DarkFantasy.EditorTools
         private const float ThrustPixelsPerUnit = 330f;
         // The jetpack nozzles, in units from the robot's centre (measured on the full-size cut).
         private static readonly Vector2[] NozzleOffsets = { new Vector2(-0.97f, 0.50f), new Vector2(0.31f, 0.61f) };
+        // Its turnaround (the owner's sheet, cut at the sheet's own size, centred like the robot
+        // picture): its back, and its arm swinging across as it comes round to the right.
+        private const string RobotBackPath = "Assets/Art/Level4/FlyingRobotBack.png";
+        private const string RobotArmPath = "Assets/Art/Level4/FlyingRobotArm.png";
+        private const float RobotTurnPixelsPerUnit = RobotPixelsPerUnit * 0.93f;
+        private static readonly Vector2[] BackNozzleOffsets = { new Vector2(-0.93f, 0.36f), new Vector2(-0.33f, 0.29f) };
         // Each robot's route (painting px): from x, to x, height, speed, start phase.
         private static readonly (float x0, float x1, float y, float speed, float phase)[] Robots =
         {
@@ -125,7 +131,7 @@ namespace DarkFantasy.EditorTools
         private const float VillainUnits = 2.95f;
         private const float VillainPixelX = 1990f;
         private const float ControlRoomFloorPixelY = 855f;
-        // The meeting comic (level 2 page layout): his and Hüseyin's lines, then off to the red door.
+        // The meeting comic (level 2 page layout): his and the hero's lines, then off to the red door.
         private const string MeetComicName = "Comic Meeting";
         private static string MeetPanelPath(int index) => $"Assets/Art/Cutscene/Meet{index + 1}.png";
 
@@ -383,7 +389,7 @@ namespace DarkFantasy.EditorTools
             return door;
         }
 
-        /// <summary>Two robots flying over the hall, behind Hüseyin, jetpack flames looping.</summary>
+        /// <summary>Two robots flying over the hall, behind the hero, jetpack flames looping.</summary>
         private static void CreateFlyingRobots()
         {
             var root = new GameObject("Flying Robots");
@@ -401,6 +407,8 @@ namespace DarkFantasy.EditorTools
         internal static GameObject CreateRobot(Transform parent, string name, Vector3 position, float minX, float maxX, float speed, float phase, float firstDelay)
         {
             ThemeBuilder.ImportSprite(RobotPath, RobotPixelsPerUnit, 1024, SpriteAlignment.Center);
+            ThemeBuilder.ImportSprite(RobotBackPath, RobotTurnPixelsPerUnit, 1024, SpriteAlignment.Center);
+            ThemeBuilder.ImportSprite(RobotArmPath, RobotTurnPixelsPerUnit, 1024, SpriteAlignment.Center);
             var frames = new Sprite[ThrustFrameCount];
             for (int i = 0; i < ThrustFrameCount; i++)
             {
@@ -458,6 +466,11 @@ namespace DarkFantasy.EditorTools
                 so.FindProperty("maxX").floatValue = maxX;
                 so.FindProperty("speed").floatValue = speed;
                 so.FindProperty("phase").floatValue = phase;
+                so.FindProperty("backSprite").objectReferenceValue = EditorBuildUtility.LoadSprite(RobotBackPath);
+                so.FindProperty("armSprite").objectReferenceValue = EditorBuildUtility.LoadSprite(RobotArmPath);
+                SerializedProperty backNozzles = so.FindProperty("backNozzles");
+                backNozzles.arraySize = BackNozzleOffsets.Length;
+                for (int f = 0; f < BackNozzleOffsets.Length; f++) backNozzles.GetArrayElementAtIndex(f).vector2Value = BackNozzleOffsets[f];
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 int enemyLayer = LayerMask.NameToLayer(GameLayers.EnemyName);
@@ -493,7 +506,7 @@ namespace DarkFantasy.EditorTools
             }
         }
 
-        /// <summary>The villain, standing in the control room, turned towards Hüseyin.</summary>
+        /// <summary>The villain, standing in the control room, turned towards the hero.</summary>
         private static void CreateVillain(LevelDoor redDoor)
         {
             ThemeBuilder.ImportSprite(VillainPath, 600f / VillainUnits, 1024, SpriteAlignment.BottomCenter);
@@ -513,12 +526,14 @@ namespace DarkFantasy.EditorTools
             so.FindProperty("sprite").objectReferenceValue = renderer;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            // Once the robots are down: E in front of him plays the talk, then he leads Hüseyin
+            // Once the robots are down: E in front of him plays the talk, then he leads the hero
             // across the room, down the right stairs and along the deck into the red door.
             VillainCutscene cutscene = go.AddComponent<VillainCutscene>();
             var cs = new SerializedObject(cutscene);
             cs.FindProperty("figure").objectReferenceValue = renderer;
             cs.FindProperty("faceHero").objectReferenceValue = face;
+            // He walks there with his drawn walk (the same frames as in the boss fight).
+            Level2Builder.SetSprites(cs.FindProperty("walkFrames"), Level2Builder.LoadBossWalkCycle());
             cs.FindProperty("door").objectReferenceValue = redDoor;
             for (int i = 0; i < 4; i++) ThemeBuilder.ImportSprite(MeetPanelPath(i), 100f, 2048);
             ComicCutscene comic = Level2Builder.CreateCutscene(MeetComicName, MeetPanelPath, false);

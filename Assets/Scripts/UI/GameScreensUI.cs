@@ -34,6 +34,8 @@ namespace DarkFantasy.UI
         [SerializeField] private Button volumeDownButton = null;
         [SerializeField] private Button volumeUpButton = null;
         [SerializeField] private Text volumeLabel = null;
+        [Tooltip("Optional story page shown after Play, before the level starts.")]
+        [SerializeField] private StoryIntro storyIntro = null;
 
         [Header("Combat")]
         [Tooltip("Shown while playing or paused.")]
@@ -137,7 +139,7 @@ namespace DarkFantasy.UI
                     break;
 
                 case GameState.Cutscene:
-                    // The comic handles its own keys (Escape skips it).
+                    // The comic or story page handles its own keys (Escape skips it).
                     break;
 
                 default:
@@ -152,7 +154,17 @@ namespace DarkFantasy.UI
 
         private void Play()
         {
-            if (GameManager.Exists && GameManager.Instance.State == GameState.Booting)
+            if (!GameManager.Exists || GameManager.Instance.State != GameState.Booting)
+            {
+                return;
+            }
+
+            if (storyIntro != null)
+            {
+                // The story page starts play itself when it is closed.
+                storyIntro.Play();
+            }
+            else
             {
                 GameManager.Instance.SetState(GameState.Playing);
             }

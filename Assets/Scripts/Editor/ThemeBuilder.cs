@@ -1,8 +1,10 @@
+using System.IO;
 using DarkFantasy.CameraSystem;
 using DarkFantasy.Environment;
 using DarkFantasy.Managers;
 using DarkFantasy.UI;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -532,8 +534,7 @@ namespace DarkFantasy.EditorTools
                 controls.SetParent(panel, false);
             }
 
-            SetText(panel, "Controls", "A/D ← →  YÜRÜ     SPACE/W  ZIPLA\nJ/SOL TIK  SALDIR     K  KALKAN\nL  YUVARLAN     ESC  DURAKLAT\nW/S  TIRMAN     S+SPACE  AŞAĞI ATLA\nU (BASILI)  TÜFEKLE ATEŞ",
-                new Vector2(0f, -28f));
+            SetText(panel, "Controls", ControlsHelp, new Vector2(0f, -28f));
             Button close = CreateButton(panel, "Close Button", "KAPAT", new Vector2(0f, -60f), 140f);
             volumeDown.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnRight = volumeUp, selectOnDown = close };
             volumeUp.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = volumeDown, selectOnDown = close };
@@ -644,6 +645,49 @@ namespace DarkFantasy.EditorTools
                 var go = new GameObject("EventSystem");
                 go.AddComponent<EventSystem>();
                 go.AddComponent<InputSystemUIInputModule>();
+            }
+        }
+
+        /// <summary>The controls list on the settings screen.</summary>
+        private const string ControlsHelp =
+            "A/D ← →  YÜRÜ     SHIFT (BASILI)  KOŞ\n" +
+            "SPACE/W  ZIPLA     L  YUVARLAN\n" +
+            "J/SOL TIK  SALDIR     K  KALKAN\n" +
+            "W/S  TIRMAN     S+SPACE  AŞAĞI ATLA\n" +
+            "U (BASILI)  TÜFEKLE ATEŞ     ESC  DURAKLAT";
+
+        /// <summary>True when the saved Town scene's controls list mentions running (Shift).</summary>
+        internal static bool IsControlsHelpUpToDate()
+        {
+            return !File.Exists(TownLevelBuilder.ScenePath)
+                   || File.ReadAllText(TownLevelBuilder.ScenePath).Contains("SHIFT");
+        }
+
+        /// <summary>Only rewrites the controls list in the Town scene (no full setup, so the other
+        /// levels are not rebuilt); the caller saves open scenes first.</summary>
+        internal static void UpdateControlsHelp()
+        {
+            string previousScene = EditorSceneManager.GetActiveScene().path;
+            if (previousScene != TownLevelBuilder.ScenePath)
+            {
+                EditorSceneManager.OpenScene(TownLevelBuilder.ScenePath);
+            }
+
+            GameScreensUI screens = Object.FindFirstObjectByType<GameScreensUI>(FindObjectsInactive.Include);
+            foreach (Text text in screens != null ? screens.GetComponentsInChildren<Text>(true) : new Text[0])
+            {
+                if (text.name != "Controls") continue;
+                text.text = ControlsHelp;
+                EditorUtility.SetDirty(text);
+                EditorSceneManager.MarkSceneDirty(text.gameObject.scene);
+                EditorSceneManager.SaveScene(text.gameObject.scene);
+                Debug.Log("[Setup] Controls list updated: Shift runs.");
+                break;
+            }
+
+            if (!string.IsNullOrEmpty(previousScene) && previousScene != TownLevelBuilder.ScenePath)
+            {
+                EditorSceneManager.OpenScene(previousScene);
             }
         }
 

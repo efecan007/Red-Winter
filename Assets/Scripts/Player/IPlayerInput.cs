@@ -12,6 +12,9 @@ namespace DarkFantasy.Player
         /// <summary>Horizontal move axis in the -1..1 range.</summary>
         float Move { get; }
 
+        /// <summary>True while the run key (Shift) is held: he runs instead of walking.</summary>
+        bool RunHeld { get; }
+
         /// <summary>Up / down on ladders (also used with jump to drop through a platform): -1..1.</summary>
         float Climb { get; }
 

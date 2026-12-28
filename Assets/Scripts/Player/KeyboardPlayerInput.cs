@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 namespace DarkFantasy.Player
 {
     /// <summary>
-    /// Reads WASD / arrows / space / J / K / L / mouse straight off the Input System devices.
+    /// Reads WASD / arrows / Shift / space / J / K / L / mouse straight off the Input System devices.
     /// The project is set to the new Input System backend, so legacy UnityEngine.Input
     /// is unavailable; this stays dependency free by polling devices directly instead of
     /// binding to an .inputactions asset.
@@ -12,6 +12,7 @@ namespace DarkFantasy.Player
     public class KeyboardPlayerInput : MonoBehaviour, IPlayerInput
     {
         public float Move { get; private set; }
+        public bool RunHeld { get; private set; }
         public float Climb { get; private set; }
         public bool JumpPressed { get; private set; }
         public bool JumpHeld { get; private set; }
@@ -34,6 +35,7 @@ namespace DarkFantasy.Player
             if (keyboard == null)
             {
                 Move = 0f;
+                RunHeld = false;
                 Climb = 0f;
                 JumpPressed = false;
                 JumpHeld = false;
@@ -47,6 +49,7 @@ namespace DarkFantasy.Player
             float left = keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f;
             float right = keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f;
             Move = right - left;
+            RunHeld = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
 
             float up = keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f;
             float down = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f;

@@ -60,6 +60,7 @@ namespace DarkFantasy.UI
             EnemyController.AnyDied += HandleEnemyDied;
             UpdateKills();
             CreateAmmoRow(player);
+            LevelMap.AddTo(transform);
         }
 
         /// <summary>Under the kill count: the rifle and the rounds left in its magazine (once he has it).</summary>

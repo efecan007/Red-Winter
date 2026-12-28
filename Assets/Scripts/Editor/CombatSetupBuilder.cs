@@ -513,6 +513,8 @@ namespace DarkFantasy.EditorTools
             screensSo.ApplyModifiedPropertiesWithoutUndo();
 
             ThemeBuilder.ApplyMenus(screens);
+            // After ApplyMenus, which restyles every text on the canvas.
+            StoryIntroBuilder.Apply(screens);
         }
 
         private static void Stretch(RectTransform rect)
@@ -592,6 +594,37 @@ namespace DarkFantasy.EditorTools
                                      "Run it from the menu: Dark Fantasy > Add Combat To Town Scene.");
                     return;
                 }
+            }
+
+            // A prefab of its own; no scene is touched.
+            if (!LevelMapBuilder.IsUpToDate())
+            {
+                LevelMapBuilder.Build();
+            }
+
+            if (!StoryIntroBuilder.IsUpToDate())
+            {
+                Debug.Log("[Setup] Adding the story page to the Town scene...");
+                if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                {
+                    _declinedThisSession = true;
+                    Debug.LogWarning("[Setup] The story page was NOT added (scene save was cancelled).");
+                    return;
+                }
+
+                StoryIntroBuilder.Build();
+            }
+
+            if (!ThemeBuilder.IsControlsHelpUpToDate())
+            {
+                if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                {
+                    _declinedThisSession = true;
+                    Debug.LogWarning("[Setup] The controls list was NOT updated (scene save was cancelled).");
+                    return;
+                }
+
+                ThemeBuilder.UpdateControlsHelp();
             }
 
             if (!Level2Builder.IsUpToDate())

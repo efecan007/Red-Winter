@@ -75,6 +75,10 @@ namespace DarkFantasy.Player
         [SerializeField, Min(0.1f)] private float bodyHeight = 2.9f;
         [SerializeField] private float walkBob = 0.07f;
         [SerializeField] private float walkLean = 5f;
+        [Tooltip("Running: the walk frames step this many times faster.")]
+        [SerializeField, Min(1f)] private float runStepRate = 1.6f;
+        [Tooltip("Running: extra forward lean (degrees).")]
+        [SerializeField] private float runLean = 7f;
         [SerializeField] private float stepsPerSecond = 4.5f;
         [Tooltip("Climbing speed (units/s) at which the walk frames step at full rate on a ladder.")]
         [SerializeField, Min(0.1f)] private float climbFrameSpeed = 4f;
@@ -297,13 +301,16 @@ namespace DarkFantasy.Player
                 : controller.MoveSpeed > 0f ? Mathf.Clamp01(Mathf.Abs(velocity.x) / controller.MoveSpeed) : 0f;
             bool walking = (climbing || controller.IsGrounded) && speed01 > 0.05f;
             bool hasWalk = walkFrames != null && walkFrames.Length > 0;
+            float run01 = climbing || controller.MovementLocked ? 0f : controller.Run01;
+            float stepRate = Mathf.Lerp(1f, runStepRate, run01);
             if (walking)
             {
-                _phase += Time.deltaTime * stepsPerSecond * Mathf.PI * Mathf.Lerp(0.6f, 1f, speed01);
+                _phase += Time.deltaTime * stepsPerSecond * Mathf.PI * Mathf.Lerp(0.6f, 1f, speed01) * stepRate;
                 // Drawn walk frames already step and bob; only a little lean on top.
                 float motion = hasWalk ? 0.25f : 1f;
                 offset.y += Mathf.Abs(Mathf.Sin(_phase)) * walkBob * speed01 * motion;
                 lean += (walkLean * speed01 + Mathf.Sin(_phase * 2f) * 1.5f * speed01) * motion;
+                lean += runLean * run01;
                 swordAngle += Mathf.Sin(_phase) * 6f * speed01;
             }
             else if (!controller.IsGrounded && !climbing && !HasJump)
@@ -335,7 +342,7 @@ namespace DarkFantasy.Player
 
             bool rolling = roll != null && roll.IsRolling;
             bool hasRoll = rollFrames != null && rollFrames.Length > 0;
-            Vector2 fist = UpdateFrames(walking && hasWalk, speed01, rolling && hasRoll);
+            Vector2 fist = UpdateFrames(walking && hasWalk, Mathf.Lerp(0.5f, 1f, speed01) * stepRate, rolling && hasRoll);
 
             float spin = 0f;
             if (rolling && hasRoll)
@@ -428,7 +435,7 @@ namespace DarkFantasy.Player
         }
 
         /// <summary>Picks the body frame; returns where the sword fist is in it.</summary>
-        private Vector2 UpdateFrames(bool walking, float speed01, bool rolling)
+        private Vector2 UpdateFrames(bool walking, float walkRate, bool rolling)
         {
             if (body == null)
             {
@@ -476,7 +483,7 @@ namespace DarkFantasy.Player
 
             if (walking && !attacking && (combat == null || !combat.IsDead))
             {
-                _walkClock += Time.deltaTime * walkFps * Mathf.Lerp(0.5f, 1f, speed01);
+                _walkClock += Time.deltaTime * walkFps * walkRate;
                 int frame = Mathf.FloorToInt(_walkClock) % walkFrames.Length;
                 body.sprite = walkFrames[frame];
                 return frame < walkFists.Length ? walkFists[frame] : idleFist;
